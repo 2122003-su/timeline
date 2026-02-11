@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Story of Us</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    background: #f7f4ef;
+    font-family: 'Quicksand', sans-serif;
+    color: #333;
+}
+
+/* Title */
+h1 {
+    text-align: center;
+    font-family: 'Pacifico', cursive;
+    font-size: 3.5rem;
+    margin-top: 60px;
+}
+
+.subtitle {
+    text-align: center;
+    margin-bottom: 80px;
+    font-size: 1.1rem;
+    color: #666;
+}
+
+/* Timeline */
+.timeline {
+    position: relative;
+    max-width: 900px;
+    margin: auto;
+    padding: 40px 0 100px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 4px;
+    height: 100%;
+    background: repeating-linear-gradient(
+        to bottom,
+        #bbb,
+        #bbb 8px,
+        transparent 8px,
+        transparent 16px
+    );
+    transform: translateX(-50%);
+}
+
+/* Events */
+.event {
+    position: relative;
+    width: 50%;
+    padding: 40px;
+    box-sizing: border-box;
+}
+
+.event:nth-child(odd) {
+    left: 0;
+    text-align: right;
+}
+
+.event:nth-child(even) {
+    left: 50%;
+    text-align: left;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    display: inline-block;
+    max-width: 300px;
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: rotate(-1deg) scale(1.03);
+}
+
+.date {
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #e07a5f;
+}
+
+.photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 4px solid #fff;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.highlight .card {
+    border: 2px solid #e07a5f;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    margin: 100px 20px;
+    font-family: 'Pacifico', cursive;
+    font-size: 1.8rem;
+}
+
+/* Music Overlay */
+#musicOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(247, 244, 239, 0.96);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.musicBox button {
+    padding: 18px 35px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 30px;
+    background: #e07a5f;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.musicBox button:hover {
+    background: #d45d3f;
+    transform: scale(1.05);
+}
+
+/* Mobile */
+@media(max-width: 768px){
+    .timeline::before {
+        left: 20px;
+    }
+
+    .event {
+        width: 100%;
+        left: 0 !important;
+        padding-left: 60px;
+        text-align: left !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>The Story of Us</h1>
+<p class="subtitle">Every little moment led us here 🤍</p>
+<p class="subtitle">Fuck valentine's day, I love you everday 🤍</p>
+
+<div class="timeline">
+
+    <div class="event">
+        <div class="card">
+            <img src="images/me.jpg" class="photo">
+            <div class="date">15 / 02 / 1997</div>
+            <p>The day I was born.</p>
+            <p id="myAge"></p>
+        </div>
+    </div>
+
+    <div class="event">
+        <div class="card">
+            <img src="images/her.jpg" class="photo">
+            <div class="date">21 / 02 / 2003</div>
+            <p>The day you were born 🤍</p>
+            <p id="herAge"></p>
+        </div>
+    </div>
+
+    <div class="event">
+        <div class="card">
+            <img src="images/talk.jpg" class="photo">
+            <div class="date">03 / 03 / 2022</div>
+            <p>First day talking. Everything quietly started.</p>
+        </div>
+    </div>
+
+    <div class="event">
+        <div class="card">
+            <img src="images/love.jpg" class="photo">
+            <div class="date">17 / 07 / 2022</div>
+            <p>I said "I love you." And I meant it.</p>
+        </div>
+    </div>
+
+    <div class="event">
+        <div class="card">
+            <img src="images/videocall.jpg" class="photo">
+            <div class="date">20 / 08 / 2022</div>
+            <p>Our first video call. Smiling like idiots.</p>
+        </div>
+    </div>
+
+    <div class="event highlight">
+        <div class="card">
+            <img src="images/official.jpg" class="photo">
+            <div class="date">04 / 09 / 2025</div>
+            <p>Our first official step 🤍 The beginning of forever.</p>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    And we're only getting started.
+</footer>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="music/song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Play Overlay -->
+<div id="musicOverlay">
+    <div class="musicBox">
+        <button id="playBtn">▶ Click to Start Our Story</button>
+    </div>
+</div>
+
+<script>
+// Age calculation
+function calculateAge(dateString) {
+    const birth = new Date(dateString);
+    const today = new Date();
+    let age = today.getFullYear() - birth.getFullYear();
+    const m = today.getMonth() - birth.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) {
+        age--;
+    }
+    return age;
+}
+
+document.getElementById("myAge").innerText =
+    "Currently " + calculateAge("1997-02-15") + " years old.";
+
+document.getElementById("herAge").innerText =
+    "Currently " + calculateAge("2003-02-21") + " years old.";
+
+// Music play
+const music = document.getElementById("bgMusic");
+const playBtn = document.getElementById("playBtn");
+const overlay = document.getElementById("musicOverlay");
+
+playBtn.addEventListener("click", () => {
+    music.play();
+    overlay.style.display = "none";
+});
+</script>
+
+</body>
+</html>
